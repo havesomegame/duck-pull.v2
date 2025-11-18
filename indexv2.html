@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duck</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 1rem;
+      letter-spacing: 2px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 3rem auto;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .menu button {
+      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 25px;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    iframe {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: 999;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    iframe.active {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .back-button {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1000;
+      background: linear-gradient(45deg, #ff512f, #dd2476);
+      border: none;
+      border-radius: 25px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.3s ease;
+    }
+
+    .back-button.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">Duck</header>
+
+  <div class="menu">
+    <button onclick="showSite('duck')">Open duck.quackprep.com</button>
+  </div>
+
+  <button class="back-button" onclick="goBack()">Back</button>
+
+  <iframe id="duck" src="https://duck.quackprep.com" allowfullscreen></iframe>
+
+  <footer>
+    <p>Made by Derrick Richard</p>
+  </footer>
+
+  <script>
+    function showSite(site) {
+      document.querySelectorAll('iframe').forEach(frame => frame.classList.remove('active'));
+      const target = document.getElementById(site);
+      if (target) {
+        target.classList.add('active');
+      }
+      document.querySelector('.menu').style.display = 'none';
+      document.getElementById('header').style.display = 'none';
+      document.querySelector('.back-button').classList.add('show');
+    }
+
+    function goBack() {
+      document.querySelectorAll('iframe').forEach(frame => frame.classList.remove('active'));
+      document.querySelector('.menu').style.display = 'flex';
+      document.getElementById('header').style.display = 'block';
+      document.querySelector('.back-button').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
